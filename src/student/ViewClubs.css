@@ -1,0 +1,1138 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.vc-page {
+    min-height: 100vh;
+    background: #f4f7fc;
+    color: #172033;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+/* ================= TOPBAR ================= */
+
+.vc-topbar {
+    height: 76px;
+    padding: 0 6%;
+    background: #ffffff;
+    border-bottom: 1px solid #e9edf5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 10;
+}
+
+.vc-back-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #334155;
+    padding: 10px 17px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.vc-back-btn:hover {
+    background: #eff6ff;
+    color: #2563eb;
+    border-color: #bfdbfe;
+    transform: translateX(-3px);
+}
+
+.vc-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 21px;
+    font-weight: 800;
+    color: #102c59;
+}
+
+.vc-brand-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #0e3a81);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.25);
+}
+
+.vc-role-badge {
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 8px 15px;
+    border-radius: 30px;
+    text-transform: capitalize;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* ================= CONTAINER ================= */
+
+.vc-container {
+    width: 90%;
+    max-width: 1350px;
+    margin: 32px auto 60px;
+}
+
+/* ================= MESSAGE ================= */
+
+.vc-message {
+    padding: 15px 18px;
+    margin-bottom: 22px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1d4ed8;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.04);
+}
+
+.vc-message p {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.vc-message > span {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+}
+
+.vc-message button {
+    border: none;
+    background: transparent;
+    font-size: 24px;
+    color: #1d4ed8;
+    cursor: pointer;
+}
+
+/* ================= LOADING ================= */
+
+.vc-loading,
+.vc-not-found {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    color: #64748b;
+    text-align: center;
+    padding: 20px;
+}
+
+.vc-loading h3 {
+    color: #1e293b;
+    font-size: 21px;
+}
+
+.vc-loading p {
+    font-size: 14px;
+}
+
+.vc-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid #dbeafe;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: vc-spin 0.8s linear infinite;
+}
+
+@keyframes vc-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.vc-not-found-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 32px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vc-not-found h2 {
+    color: #172033;
+}
+
+.vc-not-found p {
+    font-size: 14px;
+}
+
+.vc-not-found button {
+    margin-top: 10px;
+    padding: 12px 22px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ================= HERO ================= */
+
+.vc-hero {
+    min-height: 310px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 42px;
+    background: linear-gradient(120deg, #071c3c, #123d7a, #1761b7);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    box-shadow: 0 12px 35px rgba(15, 48, 100, 0.16);
+}
+
+.vc-hero::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    right: 18%;
+    top: -210px;
+}
+
+.vc-hero::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    right: 8%;
+    bottom: -190px;
+}
+
+.vc-hero-content {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.vc-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 15px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.19);
+    color: #dbeafe;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+}
+
+.vc-hero h1 {
+    margin: 20px 0 12px;
+    font-size: clamp(29px, 4vw, 43px);
+    font-weight: 850;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+.vc-hero-content > p {
+    max-width: 650px;
+    color: #dbeafe;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.vc-hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.vc-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vc-stat-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 11px;
+    font-size: 20px;
+}
+
+.vc-stat > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.vc-stat strong {
+    font-size: 19px;
+}
+
+.vc-stat span {
+    font-size: 11px;
+    color: #bfdbfe;
+}
+
+.vc-stat-divider {
+    width: 1px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.vc-hero-image {
+    width: 310px;
+    height: 220px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.vc-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.vc-hero-placeholder {
+    width: 270px;
+    height: 200px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vc-hero-placeholder span {
+    font-size: 55px;
+    color: #bfdbfe;
+}
+
+.vc-hero-placeholder p {
+    font-size: 13px;
+    color: #dbeafe;
+}
+
+/* ================= MAIN GRID ================= */
+
+.vc-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 27px;
+    align-items: start;
+    margin-top: 30px;
+}
+
+.vc-main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+/* ================= SECTION CARDS ================= */
+
+.vc-section {
+    background: #ffffff;
+    padding: 27px;
+    border: 1px solid #e9edf5;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.035);
+    transition: 0.25s;
+}
+
+.vc-section:hover {
+    box-shadow: 0 9px 27px rgba(15, 23, 42, 0.065);
+    border-color: #dbeafe;
+}
+
+.vc-section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.vc-section-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.vc-section-title h2 {
+    color: #172554;
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.vc-section-title p {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.vc-description {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.vc-rules {
+    padding: 17px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border-left: 4px solid #3b82f6;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.vc-empty {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* ================= MEMBERS ================= */
+
+.vc-members-heading {
+    justify-content: space-between;
+}
+
+.vc-section-title-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.vc-member-count {
+    padding: 8px 13px;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.vc-members-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.vc-member-card {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e9edf5;
+    border-radius: 13px;
+    transition: 0.25s;
+}
+
+.vc-member-card:hover {
+    background: #f8fbff;
+    border-color: #bfdbfe;
+    transform: translateY(-3px);
+}
+
+.vc-member-avatar {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    color: #1d4ed8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.vc-member-info {
+    min-width: 0;
+}
+
+.vc-member-info h4 {
+    color: #1e293b;
+    font-size: 13px;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.vc-member-info p {
+    color: #94a3b8;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.vc-owner-tag {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 4px 8px;
+    background: #fef3c7;
+    color: #92400e;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.vc-empty-members {
+    padding: 35px 15px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+.vc-empty-members span {
+    font-size: 30px;
+}
+
+.vc-empty-members p {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+/* ================= RIGHT SIDEBAR ================= */
+
+.vc-sidebar {
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    min-width: 0;
+}
+
+/* ACTION CARD */
+
+.vc-action-card {
+    background: white;
+    padding: 23px;
+    border: 1px solid #e5eaf2;
+    border-radius: 17px;
+    box-shadow: 0 7px 25px rgba(15, 23, 42, 0.06);
+}
+
+.vc-action-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.vc-action-heading-icon {
+    width: 43px;
+    height: 43px;
+    background: #eff6ff;
+    color: #2563eb;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.vc-action-heading h3 {
+    font-size: 17px;
+    color: #172554;
+    margin-bottom: 5px;
+}
+
+.vc-action-heading p {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* Common action buttons */
+
+.vc-action-card > button {
+    width: 100%;
+    min-height: 46px;
+    border: none;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s;
+    margin-top: 12px;
+}
+
+.vc-action-card > button:hover {
+    transform: translateY(-2px);
+}
+
+.vc-action-card > button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.vc-action-card > button span {
+    font-size: 18px;
+}
+
+/* Join */
+
+.vc-action-card .vc-join-btn {
+    background: linear-gradient(120deg, #2563eb, #1d4ed8);
+    color: white;
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
+}
+
+.vc-action-card .vc-join-btn:hover {
+    box-shadow: 0 9px 20px rgba(37, 99, 235, 0.3);
+}
+
+/* Leave */
+
+.vc-action-card .vc-leave-btn {
+    background: #fff7ed;
+    color: #c2410c;
+    border: 1px solid #fed7aa;
+}
+
+.vc-action-card .vc-leave-btn:hover {
+    background: #ffedd5;
+}
+
+/* Joined Status */
+
+.vc-joined-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 10px;
+    margin-top: 12px;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Report */
+
+.vc-action-card .vc-report-btn {
+    background: #fff1f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.vc-action-card .vc-report-btn:hover {
+    background: #dc2626;
+    color: white;
+}
+
+.vc-already-reported {
+    display: block;
+    margin-top: 13px;
+    padding: 12px;
+    border-radius: 9px;
+    background: #f0fdf4;
+    color: #15803d;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* Admin Label */
+
+.vc-admin-label {
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid #e9edf5;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Delete */
+
+.vc-action-card .vc-delete-btn {
+    background: #fff1f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.vc-action-card .vc-delete-btn:hover {
+    background: #dc2626;
+    color: white;
+}
+
+/* ================= REPORT FORM ================= */
+
+.vc-report-form {
+    margin-top: 20px;
+    padding: 17px;
+    border-radius: 12px;
+    background: #fff8f8;
+    border: 1px solid #fecaca;
+}
+
+.vc-report-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.vc-report-heading h4 {
+    color: #991b1b;
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.vc-report-heading p {
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.vc-report-heading button {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 23px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.vc-report-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    resize: vertical;
+    outline: none;
+    background: white;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #334155;
+}
+
+.vc-report-form textarea:focus {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+}
+
+.vc-report-character-count {
+    margin-top: 6px;
+    text-align: right;
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.vc-action-card .vc-report-submit {
+    background: #dc2626;
+    color: white;
+    min-height: 41px;
+    font-size: 12px;
+}
+
+.vc-action-card .vc-report-submit:hover {
+    background: #b91c1c;
+}
+
+/* ================= INFORMATION CARD ================= */
+
+.vc-owner-card {
+    padding: 23px;
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.035);
+}
+
+.vc-info-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.vc-info-heading > span {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.vc-info-heading h3 {
+    color: #172554;
+    font-size: 16px;
+}
+
+.vc-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.vc-info-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.vc-info-item span {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.vc-info-item strong {
+    color: #334155;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* ================= HELP CARD ================= */
+
+.vc-help-card {
+    padding: 23px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #102c59, #1d4e91);
+    color: white;
+    overflow: hidden;
+    position: relative;
+}
+
+.vc-help-card::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    right: -45px;
+    bottom: -60px;
+}
+
+.vc-help-card > span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 12px;
+    color: #bfdbfe;
+}
+
+.vc-help-card h4 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.vc-help-card p {
+    font-size: 12px;
+    color: #dbeafe;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+}
+
+/* ================= FOOTER ================= */
+
+.vc-footer {
+    margin-top: 60px;
+    padding: 35px 20px;
+    background: #091c38;
+    color: #dbeafe;
+    text-align: center;
+}
+
+.vc-footer-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 800;
+    color: white;
+}
+
+.vc-footer-brand span {
+    width: 30px;
+    height: 30px;
+    background: #2563eb;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vc-footer p {
+    margin: 12px 0;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.vc-footer small {
+    font-size: 11px;
+    color: #64748b;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1050px) {
+    .vc-content-grid {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 18px;
+    }
+
+    .vc-hero-image {
+        width: 250px;
+    }
+
+    .vc-container {
+        width: 94%;
+    }
+}
+
+@media (max-width: 800px) {
+    .vc-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vc-sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .vc-action-card {
+        grid-row: span 2;
+    }
+
+    .vc-help-card {
+        grid-column: 2;
+    }
+
+    .vc-hero {
+        padding: 30px;
+    }
+
+    .vc-hero-image {
+        width: 220px;
+        height: 190px;
+    }
+}
+
+@media (max-width: 600px) {
+    .vc-topbar {
+        height: 65px;
+        padding: 0 4%;
+    }
+
+    .vc-brand {
+        font-size: 15px;
+        gap: 7px;
+    }
+
+    .vc-brand-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .vc-role-badge {
+        padding: 7px 10px;
+        font-size: 10px;
+    }
+
+    .vc-back-btn {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .vc-container {
+        width: 92%;
+        margin: 20px auto 40px;
+    }
+
+    .vc-hero {
+        padding: 25px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 16px;
+    }
+
+    .vc-hero h1 {
+        font-size: 29px;
+    }
+
+    .vc-hero-content > p {
+        font-size: 13px;
+    }
+
+    .vc-hero-image,
+    .vc-hero-placeholder {
+        width: 100%;
+        height: 185px;
+    }
+
+    .vc-hero-stats {
+        gap: 13px;
+        flex-wrap: wrap;
+    }
+
+    .vc-stat {
+        gap: 8px;
+    }
+
+    .vc-stat-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .vc-stat strong {
+        font-size: 15px;
+    }
+
+    .vc-stat span {
+        font-size: 10px;
+    }
+
+    .vc-content-grid {
+        gap: 18px;
+        margin-top: 20px;
+    }
+
+    .vc-sidebar {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .vc-section,
+    .vc-owner-card,
+    .vc-action-card {
+        padding: 19px;
+        border-radius: 13px;
+    }
+
+    .vc-members-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vc-section-title h2 {
+        font-size: 17px;
+    }
+
+    .vc-section-title p {
+        font-size: 11px;
+    }
+
+    .vc-member-count {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .vc-members-heading {
+        align-items: flex-start;
+    }
+
+    .vc-footer {
+        margin-top: 35px;
+    }
+}
+
+@media (max-width: 370px) {
+    .vc-brand {
+        font-size: 13px;
+    }
+
+    .vc-role-badge {
+        display: none;
+    }
+
+    .vc-hero-stats {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .vc-stat-divider {
+        display: none;
+    }
+}

@@ -1,0 +1,460 @@
+
+.event-create-page {
+    min-height: 100vh;
+    padding: 30px;
+    background: #f4f7fd;
+    color: #172b50;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.event-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 180px;
+    padding: 35px 40px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(115deg, #142f66, #2358b7 65%, #6345d9);
+    color: white;
+    box-shadow: 0 12px 30px rgba(45, 77, 170, 0.16);
+}
+
+.event-hero::before,
+.event-hero::after {
+    position: absolute;
+    content: "";
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+.event-hero::before {
+    width: 300px;
+    height: 300px;
+    right: 100px;
+    top: -190px;
+}
+
+.event-hero::after {
+    width: 230px;
+    height: 230px;
+    right: 210px;
+    bottom: -180px;
+}
+
+.event-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.event-hero-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    color: #c7d9ff;
+}
+
+.event-hero h1 {
+    margin: 15px 0 10px;
+    font-size: 34px;
+    font-weight: 750;
+}
+
+.event-hero p {
+    margin: 0;
+    color: #e1eaff;
+    font-size: 14px;
+}
+
+.event-hero-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 100px;
+    height: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 52px;
+    backdrop-filter: blur(10px);
+}
+
+.event-create-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    align-items: start;
+    gap: 24px;
+}
+
+.event-form-card,
+.event-tips-card,
+.event-preview-card {
+    padding: 26px;
+    border: 1px solid #e5ebf7;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 7px 25px rgba(38, 67, 120, 0.045);
+}
+
+.event-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.event-heading-icon {
+    display: grid;
+    place-items: center;
+    width: 47px;
+    height: 47px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2676ff, #6946e8);
+    color: white;
+    font-size: 30px;
+}
+
+.event-form-heading h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+}
+
+.event-form-heading p {
+    margin: 0;
+    color: #8190aa;
+    font-size: 13px;
+}
+
+.event-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 21px 20px;
+}
+
+.event-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.event-field label {
+    color: #21365a;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.event-field input:not([type="file"]),
+.event-field select,
+.event-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid #d8e1f2;
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    color: #253957;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.event-field input:focus,
+.event-field select:focus,
+.event-field textarea:focus {
+    border-color: #4778ef;
+    box-shadow: 0 0 0 3px rgba(71, 120, 239, 0.1);
+}
+
+.event-field textarea {
+    resize: vertical;
+    min-height: 105px;
+}
+
+.event-field input::placeholder,
+.event-field textarea::placeholder {
+    color: #9aa7bd;
+}
+
+.event-description-field {
+    grid-column: 1 / -1;
+}
+
+.event-image-field {
+    grid-column: 1 / -1;
+}
+
+.event-upload-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 95px;
+    padding: 18px;
+    border: 1px dashed #9cb6f2;
+    border-radius: 12px;
+    background: #f8faff;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.event-upload-box:hover {
+    background: #eff4ff;
+    border-color: #4778ef;
+}
+
+.event-upload-icon {
+    color: #3674f5;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.event-upload-box strong,
+.event-upload-box small {
+    display: block;
+}
+
+.event-upload-box strong {
+    color: #30466b;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.event-upload-box small {
+    margin-top: 5px;
+    color: #8998b1;
+    font-size: 11px;
+}
+
+.event-file-input {
+    display: none;
+}
+
+.event-image-preview {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.event-image-preview img {
+    width: 90px;
+    height: 70px;
+    border-radius: 9px;
+    object-fit: cover;
+}
+
+.event-image-preview button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #c43d4a;
+    cursor: pointer;
+}
+
+.event-form-actions {
+    margin-top: 25px;
+}
+
+.event-submit-btn {
+    width: 100%;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #2468f5, #6946e8);
+    box-shadow: 0 7px 15px rgba(66, 94, 230, 0.2);
+    color: white;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.event-submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(66, 94, 230, 0.28);
+}
+
+.event-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.event-info-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.event-tips-card h3,
+.event-preview-card h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+.event-tips-card > p {
+    margin: 0 0 22px;
+    color: #7c8ba5;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.event-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.event-tip > span {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #edf2ff;
+    font-size: 18px;
+}
+
+.event-tip strong {
+    display: block;
+    margin: 2px 0 6px;
+    color: #293e60;
+    font-size: 12px;
+}
+
+.event-tip p {
+    margin: 0;
+    color: #8492a9;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.event-preview-card {
+    overflow: hidden;
+    background: linear-gradient(145deg, #fff, #f3f6ff);
+}
+
+.event-preview-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: #e6edff;
+    color: #3568ed;
+    font-size: 23px;
+}
+
+.event-preview-card h3 {
+    margin-bottom: 13px;
+}
+
+.event-preview-card h4 {
+    margin: 12px 0 7px;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+}
+
+.event-preview-card > p {
+    color: #7e8ca5;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.event-preview-image {
+    width: 100%;
+    max-height: 160px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.event-preview-detail {
+    margin-top: 12px;
+    color: #536787;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1050px) {
+    .event-create-layout {
+        grid-template-columns: minmax(0, 1fr) 270px;
+        gap: 16px;
+    }
+
+    .event-form-card,
+    .event-tips-card,
+    .event-preview-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 800px) {
+    .event-create-page {
+        padding: 20px;
+    }
+
+    .event-create-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .event-info-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .event-create-page {
+        padding: 14px;
+    }
+
+    .event-hero {
+        min-height: 160px;
+        padding: 25px 20px;
+    }
+
+    .event-hero h1 {
+        font-size: 25px;
+    }
+
+    .event-hero p {
+        max-width: 240px;
+        line-height: 1.6;
+    }
+
+    .event-hero-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 15px;
+        font-size: 28px;
+    }
+
+    .event-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .event-description-field,
+    .event-image-field {
+        grid-column: auto;
+    }
+
+    .event-info-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .event-form-card,
+    .event-tips-card,
+    .event-preview-card {
+        padding: 18px;
+    }
+}

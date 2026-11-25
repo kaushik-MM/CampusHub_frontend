@@ -1,0 +1,505 @@
+
+/* ================================
+   CAMPUS CONNECT HEADER
+================================ */
+
+.app-header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid #e9eef6;
+    box-shadow: 0 5px 25px rgba(15, 35, 70, 0.06);
+}
+
+.header-inner {
+    max-width: 1550px;
+    min-height: 82px;
+    margin: auto;
+    padding: 0 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+/* ================================
+   BRAND LOGO
+================================ */
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.brand-symbol {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0066ff, #4934d4);
+    color: white;
+    font-size: 27px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 6px 16px rgba(0, 102, 255, 0.25);
+}
+
+.brand-dot {
+    width: 8px;
+    height: 8px;
+    background: #36e4a0;
+    border: 2px solid white;
+    border-radius: 50%;
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+}
+
+.brand-text h2 {
+    font-size: 20px;
+    color: #14213d;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.7px;
+}
+
+.brand-text h2 span {
+    color: #1769ed;
+}
+
+.brand-text small {
+    display: block;
+    margin-top: 3px;
+    color: #8b96aa;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+/* ================================
+   DESKTOP NAVIGATION
+================================ */
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px;
+    background: #f5f7fb;
+    border: 1px solid #edf0f5;
+    border-radius: 14px;
+}
+
+.header-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 13px;
+    text-decoration: none;
+    color: #64718a;
+    font-size: 13px;
+    font-weight: 650;
+    border-radius: 10px;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+.nav-icon {
+    font-size: 17px;
+    line-height: 1;
+}
+
+.header-link:hover {
+    color: #1769ed;
+    background: #eaf1ff;
+}
+
+.header-link.active {
+    color: white;
+    background: linear-gradient(135deg, #1769ed, #3d56dc);
+    box-shadow: 0 5px 13px rgba(23, 105, 237, 0.23);
+}
+
+/* ================================
+   USER PROFILE
+================================ */
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    flex-shrink: 0;
+}
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #dbeafe, #e9e5ff);
+    color: #245bd0;
+    font-size: 18px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dce7ff;
+    flex-shrink: 0;
+}
+
+.header-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.header-user-info strong {
+    font-size: 13px;
+    color: #192b49;
+    font-weight: 750;
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.header-user-info span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #8290a6;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.header-user-info span i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #18c98b;
+}
+
+/* ================================
+   LOGOUT BUTTON
+================================ */
+
+.header-logout {
+    border: 1px solid #e5eaf2;
+    background: white;
+    color: #64718a;
+    border-radius: 11px;
+    padding: 10px 13px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.header-logout:hover {
+    background: #fff0f0;
+    border-color: #ffd0d0;
+    color: #e04444;
+    transform: translateY(-2px);
+}
+
+.header-logout span:first-child {
+    font-size: 17px;
+}
+
+/* ================================
+   MOBILE MENU BUTTON
+================================ */
+
+.mobile-menu-btn {
+    display: none;
+    width: 43px;
+    height: 43px;
+    border: 1px solid #e7ecf4;
+    background: #f5f7fb;
+    border-radius: 12px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mobile-menu-btn span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    background: #1c3152;
+    border-radius: 5px;
+    transition: 0.3s ease;
+}
+
+.mobile-menu-btn.open span:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-btn.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-btn.open span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ================================
+   MOBILE NAVIGATION
+================================ */
+
+.mobile-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 20px 5%;
+    border-top: 1px solid #edf0f5;
+    box-shadow: 0 15px 30px rgba(20, 40, 75, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.25s ease;
+}
+
+.mobile-nav.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.mobile-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #edf0f5;
+    margin-bottom: 12px;
+}
+
+.mobile-user strong {
+    display: block;
+    color: #192b49;
+    font-size: 14px;
+}
+
+.mobile-user span {
+    display: block;
+    margin-top: 4px;
+    color: #8290a6;
+    font-size: 11px;
+    text-transform: capitalize;
+}
+
+.mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mobile-nav-link {
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 11px;
+    text-decoration: none;
+    color: #586780;
+    font-size: 14px;
+    font-weight: 650;
+    transition: 0.2s ease;
+}
+
+.mobile-nav-link:hover {
+    background: #f0f5ff;
+    color: #1769ed;
+}
+
+.mobile-nav-link.active {
+    background: #eaf1ff;
+    color: #1769ed;
+}
+
+.mobile-arrow {
+    margin-left: auto;
+    font-size: 21px;
+}
+
+.mobile-logout {
+    width: 100%;
+    margin-top: 16px;
+    padding: 13px;
+    border: none;
+    border-radius: 11px;
+    background: #fff0f0;
+    color: #e04444;
+    font-weight: 750;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 1150px) {
+
+    .header-inner {
+        gap: 12px;
+        padding: 0 2%;
+    }
+
+    .header-nav {
+        gap: 2px;
+    }
+
+    .header-link {
+        padding: 10px 9px;
+        font-size: 12px;
+    }
+
+    .header-user {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 950px) {
+
+    .header-nav,
+    .header-user {
+        display: none;
+    }
+
+    .header-inner {
+        min-height: 72px;
+        padding: 0 5%;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .mobile-nav {
+        display: block;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .header-inner {
+        min-height: 67px;
+    }
+
+    .brand-symbol {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+        border-radius: 12px;
+    }
+
+    .brand-text h2 {
+        font-size: 18px;
+    }
+
+    .brand-text small {
+        font-size: 8px;
+        letter-spacing: 1.3px;
+    }
+
+    .mobile-menu-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+}
+
+
+/* Clickable desktop profile */
+
+.profile-clickable {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    padding: 6px 10px;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.profile-clickable:hover {
+    background: rgba(0, 123, 255, 0.09);
+}
+
+.profile-clickable:hover .header-avatar {
+    transform: scale(1.06);
+}
+
+.header-avatar {
+    transition: 0.3s ease;
+}
+
+/* Mobile clickable profile */
+
+.mobile-user {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    border-radius: 12px;
+}
+
+.mobile-user:hover {
+    background: rgba(0, 123, 255, 0.09);
+}
+
+.mobile-user > div:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mobile-user strong {
+    font-size: 14px;
+}
+
+.mobile-user span {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.mobile-user .mobile-arrow {
+    margin-left: auto;
+    font-size: 23px;
+}
