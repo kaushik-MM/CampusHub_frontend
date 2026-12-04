@@ -24,23 +24,27 @@ import CreateClub from "./student/CreateClub";
 import AllClubs from "./student/AllClubs";
 import ViewClub from "./student/ViewClubs";
 import StudentClubChat from "./student/StudentClubChat";
+
+// Profile Components
 import AdminProfile from "./admin/AdminProfile";
 import FacultyProfile from "./faculty/FacultyProfile";
 import StudentProfile from "./student/StudentProfile";
+
+// Other Components
 import Landing from "./Landing";
 import AllPosts from "./AllPost";
 
 function App() {
 
-    // Restore login status after page refresh
-    const [IsLoggedIn, setIsLoggedin] = useState(
-        Boolean(localStorage.getItem("userid"))
-    );
+    // Restore login state after refresh
+    const [IsLoggedIn, setIsLoggedin] = useState(() => {
+        return Boolean(localStorage.getItem("userid"));
+    });
 
-    // Restore user role after page refresh
-    const [role, setRole] = useState(
-        localStorage.getItem("role") || ""
-    );
+    // Restore role after refresh
+    const [role, setRole] = useState(() => {
+        return localStorage.getItem("role") || "";
+    });
 
     return (
         <BrowserRouter>
@@ -53,11 +57,11 @@ function App() {
                 handleRole={setRole}
             />
 
-            {/* Application Routes */}
             <Routes>
 
-                {/* Login and Registration */}
+                {/* Public Routes */}
                 <Route path="/" element={<Landing />} />
+
                 <Route
                     path="/login"
                     element={
@@ -74,69 +78,36 @@ function App() {
                 />
 
                 {/* Admin Routes */}
-                <Route
-                    path="/admin"
-                    element={<AdminLanding />}
-                />
+                <Route path="/admin" element={<AdminLanding />} />
 
-                <Route
-                    path="/allStudent"
-                    element={<AllUser />}
-                />
+                <Route path="/allStudent" element={<AllUser />} />
 
-                <Route
-                    path="/allFaculty"
-                    element={<AllFaculty />}
-                />
+                <Route path="/allFaculty" element={<AllFaculty />} />
 
-                <Route
-                    path="/eventCreate"
-                    element={<EventCreate />}
-                />
+                <Route path="/eventCreate" element={<EventCreate />} />
 
-                <Route
-                    path="/allEvent"
-                    element={<AllEvent />}
-                />
+                <Route path="/allEvent" element={<AllEvent />} />
 
-                <Route
-                    path="/adminAllClub"
-                    element={<AdminAllClub />}
-                />
+                <Route path="/adminAllClub" element={<AdminAllClub />} />
 
                 {/* Faculty Routes */}
-                <Route
-                    path="/faculty"
-                    element={<FacultyLanding />}
-                />
+                <Route path="/faculty" element={<FacultyLanding />} />
 
                 {/* Student Routes */}
-                <Route
-                    path="/student"
-                    element={<StudentLanding />}
-                />
+                <Route path="/student" element={<StudentLanding />} />
 
-                <Route
-                    path="/createClub"
-                    element={<CreateClub />}
-                />
+                <Route path="/createClub" element={<CreateClub />} />
 
-                <Route
-                    path="/allClub"
-                    element={<AllClubs />}
-                />
+                <Route path="/allClub" element={<AllClubs />} />
 
-                <Route
-                    path="/club/:id"
-                    element={<ViewClub />}
-                />
+                <Route path="/club/:id" element={<ViewClub />} />
 
-          
                 <Route
                     path="/student/club-chat"
                     element={<StudentClubChat />}
                 />
 
+                {/* Profile Routes */}
                 <Route
                     path="/adminProfile"
                     element={<AdminProfile />}
@@ -151,13 +122,14 @@ function App() {
                     path="/studentProfile"
                     element={<StudentProfile />}
                 />
+
+                {/* Posts */}
                 <Route
                     path="/allPosts"
                     element={<AllPosts />}
                 />
 
             </Routes>
-            
 
         </BrowserRouter>
     );

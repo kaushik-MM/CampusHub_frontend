@@ -10,7 +10,7 @@ function AllFaculty() {
 
     const fetchFaculty = () => {
         axios
-            .get("http://localhost:400/api/allFaculty")
+            .get("https://campushub-backend-5dea.onrender.com/api/allFaculty")
             .then((res) => {
                 setFaculty(res.data);
             })
@@ -26,7 +26,7 @@ function AllFaculty() {
 
     const changeStatus = (id) => {
         axios
-            .get(`http://localhost:400/api/changeStatus/${id}`)
+            .get(`https://campushub-backend-5dea.onrender.com/api/changeStatus/${id}`)
             .then((res) => {
                 alert(res.data.message || res.data.massege || "Status updated");
                 fetchFaculty();

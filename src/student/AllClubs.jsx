@@ -20,7 +20,7 @@ function AllClubs() {
       setError("");
 
       const response = await axios.get(
-        "http://localhost:400/club/allClub"
+        "https://campushub-backend-5dea.onrender.com/club/allClub"
       );
 
       setClubs(
@@ -337,7 +337,7 @@ function AllClubs() {
                   <div className="club-card-banner">
                     {club.image ? (
                       <img
-                        src={`http://localhost:400${club.image}`}
+                        src={`https://campushub-backend-5dea.onrender.com${club.image}`}
                         alt={`${club.clubName} cover`}
                         className="club-image"
                         loading="lazy"

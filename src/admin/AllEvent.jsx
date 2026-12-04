@@ -16,7 +16,7 @@ function AllEvent() {
 
     useEffect(() => {
         axios
-            .get("http://localhost:400/api/allEvent")
+            .get("https://campushub-backend-5dea.onrender.com/api/allEvent")
             .then((res) => setEvents(res.data))
             .catch((err) => console.error("Error fetching events:", err))
             .finally(() => setLoading(false));
@@ -60,7 +60,7 @@ function AllEvent() {
 
         try {
             const res = await axios.delete(
-                `http://localhost:400/api/deleteEvent/${id}`
+                `https://campushub-backend-5dea.onrender.com/api/deleteEvent/${id}`
             );
 
             alert(res.data.message || "Event deleted successfully");
@@ -85,7 +85,7 @@ function AllEvent() {
 
         try {
             const res = await axios.post(
-                "http://localhost:400/api/registerEvent",
+                "https://campushub-backend-5dea.onrender.com/api/registerEvent",
                 { eventid, userid }
             );
 
@@ -105,7 +105,7 @@ function AllEvent() {
 
         try {
             const res = await axios.get(
-                `http://localhost:400/api/eventRegistrations/${eventid}`
+                `https://campushub-backend-5dea.onrender.com/api/eventRegistrations/${eventid}`
             );
 
             setRegistrations(res.data);
@@ -235,7 +235,7 @@ function AllEvent() {
                                     {event.image ? (
                                         <img
                                             className="modern-event-image"
-                                            src={`http://localhost:400/events/${event.image}`}
+                                            src={`https://campushub-backend-5dea.onrender.com/events/${event.image}`}
                                             alt={event.title}
                                             onError={(e) => {
                                                 e.currentTarget.style.display = "none";

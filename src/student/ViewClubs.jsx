@@ -4,7 +4,7 @@ import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
 import "./ViewClubs.css";
 
-const API_URL = "http://localhost:400";
+const API_URL = "https://campushub-backend-5dea.onrender.com";
 
 function ViewClub() {
     const { id } = useParams();

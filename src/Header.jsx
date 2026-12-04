@@ -3,14 +3,16 @@ import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import "./Header.css";
 
-function Header({ role, handleLogin, handleRole }) {
+function Header({ IsLoggedIn, role, handleLogin, handleRole }) {
 
     const navigate = useNavigate();
     const location = useLocation();
 
     const [menuOpen, setMenuOpen] = useState(false);
 
-    const loggedIn = Boolean(localStorage.getItem("userid"));
+    const loggedIn =
+        IsLoggedIn && Boolean(localStorage.getItem("userid"));
+
     const currentRole = localStorage.getItem("role") || role || "";
     const name = localStorage.getItem("name") || "User";
 
@@ -31,7 +33,7 @@ function Header({ role, handleLogin, handleRole }) {
             { label: "Create Club", path: "/createClub", icon: "+" },
             { label: "All Clubs", path: "/allClub", icon: "♧" },
             { label: "Chat", path: "/student/club-chat", icon: "◉" },
-            { label: "All Posts", path: "/allPosts", icon: "◉" },
+            { label: "All Posts", path: "/allPosts", icon: "◉" }
         ],
 
         faculty: [
@@ -41,23 +43,24 @@ function Header({ role, handleLogin, handleRole }) {
         ]
     };
 
-    // LOGOUT FUNCTION
-
+    // LOGOUT
     const handleLogout = () => {
 
         localStorage.removeItem("userid");
         localStorage.removeItem("name");
         localStorage.removeItem("role");
+        localStorage.removeItem("user");
+        localStorage.removeItem("token");
 
-        if (handleLogin) handleLogin(false);
-        if (handleRole) handleRole("");
+        handleLogin(false);
+        handleRole("");
 
         setMenuOpen(false);
-        navigate("/");
+
+        navigate("/login", { replace: true });
     };
 
-    // ROLE-BASED PROFILE NAVIGATION
-
+    // PROFILE NAVIGATION
     const openProfile = () => {
 
         setMenuOpen(false);
@@ -76,11 +79,11 @@ function Header({ role, handleLogin, handleRole }) {
         }
     };
 
-    // HIDE HEADER ON LOGIN AND REGISTER PAGE
-
+    // HIDE HEADER ON PUBLIC AND LOGIN PAGES
     if (
         !loggedIn ||
         location.pathname === "/" ||
+        location.pathname === "/login" ||
         location.pathname === "/register"
     ) {
         return null;
@@ -110,34 +113,22 @@ function Header({ role, handleLogin, handleRole }) {
 
             <div className="header-inner">
 
-                {/* LOGO */}
-
+                {/* CAMPUSHUB LOGO */}
                 <Link
                     to={dashboardPath}
                     className="header-brand"
                     onClick={() => setMenuOpen(false)}
                 >
 
-                    <div className="brand-symbol">
-                        C
-                        <span className="brand-dot"></span>
-                    </div>
-
-                    <div className="brand-text">
-
-                        <h2>
-                            Campus<span>Connect</span>
-                        </h2>
-
-                        <small>SMART CAMPUS PORTAL</small>
-
-                    </div>
+                    <img
+                        src="/logo.png"
+                        alt="CampusHub Logo"
+                        className="header-logo"
+                    />
 
                 </Link>
 
-
                 {/* DESKTOP NAVIGATION */}
-
                 <nav className="header-nav">
 
                     {links.map((item) => (
@@ -162,9 +153,7 @@ function Header({ role, handleLogin, handleRole }) {
 
                 </nav>
 
-
                 {/* USER SECTION */}
-
                 <div className="header-user">
 
                     <button
@@ -191,9 +180,7 @@ function Header({ role, handleLogin, handleRole }) {
 
                     </button>
 
-
                     {/* LOGOUT */}
-
                     <button
                         type="button"
                         className="header-logout"
@@ -210,9 +197,7 @@ function Header({ role, handleLogin, handleRole }) {
 
                 </div>
 
-
                 {/* MOBILE MENU BUTTON */}
-
                 <button
                     className={`mobile-menu-btn ${
                         menuOpen ? "open" : ""
@@ -230,13 +215,10 @@ function Header({ role, handleLogin, handleRole }) {
 
             </div>
 
-
             {/* MOBILE NAVIGATION */}
-
             <div className={`mobile-nav ${menuOpen ? "show" : ""}`}>
 
                 {/* MOBILE PROFILE */}
-
                 <button
                     type="button"
                     className="mobile-user"
@@ -248,22 +230,15 @@ function Header({ role, handleLogin, handleRole }) {
                     </div>
 
                     <div>
-
                         <strong>{name}</strong>
-
-                        <span>
-                            {currentRole} account
-                        </span>
-
+                        <span>{currentRole} account</span>
                     </div>
 
                     <span className="mobile-arrow">›</span>
 
                 </button>
 
-
                 {/* MOBILE NAV LINKS */}
-
                 <div className="mobile-nav-links">
 
                     {links.map((item) => (
@@ -291,9 +266,7 @@ function Header({ role, handleLogin, handleRole }) {
 
                 </div>
 
-
                 {/* MOBILE LOGOUT */}
-
                 <button
                     className="mobile-logout"
                     onClick={handleLogout}
@@ -304,9 +277,7 @@ function Header({ role, handleLogin, handleRole }) {
             </div>
 
         </header>
-
     );
-
 }
 
 export default Header;

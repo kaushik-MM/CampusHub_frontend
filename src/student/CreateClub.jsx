@@ -124,7 +124,7 @@ function CreateClub() {
         data.append("studentId", userId);
 
         const res = await axios.post(
-            "http://localhost:400/club/createClub",
+            "https://campushub-backend-5dea.onrender.com/club/createClub",
             data
         );
 

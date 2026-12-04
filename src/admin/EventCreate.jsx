@@ -80,7 +80,7 @@ function EventCreate() {
             setLoading(true);
 
             const response = await axios.post(
-                "http://localhost:400/api/createEvent",
+                "https://campushub-backend-5dea.onrender.com/api/createEvent",
                 data
             );
 

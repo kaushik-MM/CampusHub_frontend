@@ -9,9 +9,14 @@ function CreatePost({ onPostCreated }) {
     const [preview, setPreview] = useState("");
     const [loading, setLoading] = useState(false);
 
-    const user = JSON.parse(localStorage.getItem("user") || "null");
+    const user = {
+        _id: localStorage.getItem("userid"),
+        name: localStorage.getItem("name"),
+        role: localStorage.getItem("role")
+    };
 
     useEffect(() => {
+
         if (!image) {
             setPreview("");
             return;
@@ -21,6 +26,7 @@ function CreatePost({ onPostCreated }) {
         setPreview(url);
 
         return () => URL.revokeObjectURL(url);
+
     }, [image]);
 
     const handleImageChange = (e) => {
@@ -50,6 +56,7 @@ function CreatePost({ onPostCreated }) {
 
         setImage(file);
         e.target.value = "";
+
     };
 
     const createPost = async () => {
@@ -59,16 +66,21 @@ function CreatePost({ onPostCreated }) {
             return;
         }
 
-        if (!user?._id || !user?.role) {
-            alert("Please login again");
+        if (!user._id || !user.role) {
+            alert("Please login again. User information not found.");
+            return;
+        }
+
+        if (!["student", "faculty"].includes(user.role.toLowerCase())) {
+            alert("Admin cannot create posts");
             return;
         }
 
         const formData = new FormData();
 
-        formData.append("content", content);
+        formData.append("content", content.trim());
         formData.append("userid", user._id);
-        formData.append("role", user.role);
+        formData.append("role", user.role.toLowerCase());
 
         if (image) {
             formData.append("image", image);
@@ -79,11 +91,13 @@ function CreatePost({ onPostCreated }) {
             setLoading(true);
 
             const response = await axios.post(
-                "http://localhost:8000/post/createPost",
+                "http://localhost:400/post/createPost",
                 formData
             );
 
-            onPostCreated(response.data.post);
+            if (onPostCreated) {
+                onPostCreated(response.data.post);
+            }
 
             setContent("");
             setImage(null);
@@ -92,21 +106,27 @@ function CreatePost({ onPostCreated }) {
 
         } catch (error) {
 
+            console.log(
+                "Create Post Error:",
+                error.response?.data || error
+            );
+
             alert(
                 error.response?.data?.message ||
                 "Unable to create post"
             );
 
         } finally {
+
             setLoading(false);
+
         }
+
     };
 
     return (
 
         <div className="create-post">
-
-            {/* Heading */}
 
             <div className="create-post-heading">
 
@@ -128,17 +148,15 @@ function CreatePost({ onPostCreated }) {
 
             </div>
 
-            {/* User Information */}
-
             <div className="create-user-info">
 
                 <div className="create-user-avatar">
-                    {user?.name?.charAt(0).toUpperCase() || "U"}
+                    {user.name?.charAt(0).toUpperCase() || "U"}
                 </div>
 
                 <div className="create-user-details">
 
-                    <h4>{user?.name || "Campus User"}</h4>
+                    <h4>{user.name || "Campus User"}</h4>
 
                     <span>
                         <i className="fa-solid fa-globe"></i>
@@ -148,12 +166,10 @@ function CreatePost({ onPostCreated }) {
                 </div>
 
                 <span className="create-user-role">
-                    {user?.role || "User"}
+                    {user.role || "User"}
                 </span>
 
             </div>
-
-            {/* Text Area */}
 
             <div className="create-text-area">
 
@@ -178,13 +194,12 @@ function CreatePost({ onPostCreated }) {
 
             </div>
 
-            {/* Image Preview */}
-
             {preview && (
 
                 <div className="image-preview">
 
                     <div className="preview-header">
+
                         <span>
                             <i className="fa-regular fa-image"></i>
                             {" "}Image Preview
@@ -197,22 +212,16 @@ function CreatePost({ onPostCreated }) {
                         >
                             <i className="fa-solid fa-xmark"></i>
                         </button>
+
                     </div>
 
                     <div className="preview-item">
-
-                        <img
-                            src={preview}
-                            alt="Post preview"
-                        />
-
+                        <img src={preview} alt="Post preview" />
                     </div>
 
                 </div>
 
             )}
-
-            {/* Upload Options */}
 
             <div className="create-post-options">
 
@@ -246,8 +255,6 @@ function CreatePost({ onPostCreated }) {
 
             </div>
 
-            {/* Footer */}
-
             <div className="create-post-footer">
 
                 <span className="create-footer-message">
@@ -277,7 +284,9 @@ function CreatePost({ onPostCreated }) {
             </div>
 
         </div>
+
     );
+
 }
 
 export default CreatePost;

@@ -3,7 +3,7 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import "./AdminAllClub.css";
 
-const API_URL = "http://localhost:400";
+const API_URL = "https://campushub-backend-5dea.onrender.com";
 
 function AdminAllClubs() {
   const [clubs, setClubs] = useState([]);

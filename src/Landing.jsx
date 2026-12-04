@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import "./Landing.css";
 
-const API = "http://localhost:400";
+const API = "https://campushub-backend-5dea.onrender.com";
 
 function Landing() {
     const [clubs, setClubs] = useState([]);
@@ -85,8 +85,11 @@ function Landing() {
             {/* NAVBAR */}
             <nav className="landing-navbar">
                 <Link to="/" className="landing-logo">
-                    <div className="logo-icon">C</div>
-                    <span>Campus<span>Connect</span></span>
+                    <img
+                        src="/logo.png"
+                        alt="CampusHub Logo"
+                        className="header-logo"
+                    />
                 </Link>
 
                 <div className="landing-nav-links">

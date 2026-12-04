@@ -10,7 +10,7 @@ function AllUser() {
 
     const fetchUsers = () => {
         axios
-            .get("http://localhost:400/api/allUser")
+            .get("https://campushub-backend-5dea.onrender.com/api/allUser")
             .then((res) => {
                 setUsers(res.data);
             })
@@ -26,7 +26,7 @@ function AllUser() {
 
     const changeStatus = (id) => {
         axios
-            .get(`http://localhost:400/api/changeStatus/${id}`)
+            .get(`https://campushub-backend-5dea.onrender.com/api/changeStatus/${id}`)
             .then((res) => {
                 alert(res.data.message || res.data.massege || "Status updated");
                 fetchUsers();

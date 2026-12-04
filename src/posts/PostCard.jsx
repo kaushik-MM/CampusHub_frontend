@@ -8,79 +8,164 @@ function PostCard({ post, onUpdate, onDelete }) {
     const [showComments, setShowComments] = useState(false);
     const [editing, setEditing] = useState(false);
     const [content, setContent] = useState(post.content || "");
+    const [loadingLike, setLoadingLike] = useState(false);
+    const [loadingComment, setLoadingComment] = useState(false);
 
-    const user = JSON.parse(localStorage.getItem("user") || "null");
-
-    const userId = user?._id || user?.userid;
+    const userId = localStorage.getItem("userid");
+    const role = localStorage.getItem("role");
 
     const isOwner =
-        post.createdBy?._id?.toString() === userId?.toString() ||
-        post.createdBy?.toString() === userId?.toString();
+        post.createdBy?._id?.toString() === userId ||
+        post.createdBy?.toString() === userId;
 
-    const isAdmin = user?.role === "admin";
+    const isAdmin = role?.toLowerCase() === "admin";
 
     const liked = post.likes?.some(
-        item => (item._id || item).toString() === userId?.toString()
+        item => (item._id || item).toString() === userId
     );
 
-    const headers = {
-        Authorization: `Bearer ${user?.token}`
+    const postImage = post.image
+        ? post.image.startsWith("http")
+            ? post.image
+            : `http://localhost:400/${post.image.replace(/^\/+/, "")}`
+        : "";
+
+    // USER VALIDATION
+    const checkUser = () => {
+
+        if (!userId) {
+            alert("User ID not found. Please login again.");
+            return false;
+        }
+
+        return true;
     };
 
-    // LIKE / UNLIKE POST
 
+    // LIKE / UNLIKE POST
     const likePost = async () => {
+
+        if (!checkUser() || loadingLike) return;
+
+        setLoadingLike(true);
 
         try {
 
-            await axios.put(
-                `http://localhost:8000/post/likePost/${post._id}`,
-                {},
-                { headers }
+            const response = await axios.put(
+                `http://localhost:400/post/likePost/${post._id}`,
+                {
+                    userid: userId
+                }
             );
 
-            onUpdate();
+            console.log("Like Response:", response.data);
+
+            await onUpdate();
 
         } catch (error) {
+
+            console.log("Like Error:", error.response?.data || error);
 
             alert(
                 error.response?.data?.message ||
                 "Unable to like post"
             );
 
+        } finally {
+
+            setLoadingLike(false);
+
         }
+
     };
 
-    // ADD COMMENT
 
+    // ADD COMMENT
     const addComment = async () => {
 
-        if (!comment.trim()) return;
+        if (!checkUser()) return;
+
+        if (!comment.trim()) {
+            alert("Please write a comment");
+            return;
+        }
+
+        if (loadingComment) return;
+
+        setLoadingComment(true);
 
         try {
 
-            await axios.post(
-                `http://localhost:8000/post/addComment/${post._id}`,
-                { text: comment },
-                { headers }
+            const response = await axios.post(
+                `http://localhost:400/post/addComment/${post._id}`,
+                {
+                    userid: userId,
+                    text: comment.trim()
+                }
             );
 
+            console.log("Comment Response:", response.data);
+
             setComment("");
-            onUpdate();
+
+            await onUpdate();
 
         } catch (error) {
 
+            console.log("Comment Error:", error.response?.data || error);
+
             alert(
                 error.response?.data?.message ||
-                "Unable to comment"
+                "Unable to add comment"
+            );
+
+        } finally {
+
+            setLoadingComment(false);
+
+        }
+
+    };
+
+
+    // DELETE COMMENT
+    const deleteComment = async (commentId) => {
+
+        if (!checkUser()) return;
+
+        if (!window.confirm("Delete this comment?")) return;
+
+        try {
+
+            await axios.delete(
+                `http://localhost:400/post/deleteComment/${post._id}/${commentId}`,
+                {
+                    data: {
+                        userid: userId
+                    }
+                }
+            );
+
+            await onUpdate();
+
+        } catch (error) {
+
+            console.log("Delete Comment Error:", error.response?.data || error);
+
+            alert(
+                error.response?.data?.message ||
+                "Unable to delete comment"
             );
 
         }
+
     };
 
-    // EDIT POST
 
+    // EDIT POST
     const editPost = async () => {
+
+        if (!checkUser()) return;
 
         if (!content.trim() && !post.image) {
             alert("Post must contain text or an image");
@@ -89,20 +174,25 @@ function PostCard({ post, onUpdate, onDelete }) {
 
         try {
 
-            await axios.put(
-                `http://localhost:8000/post/editPost/${post._id}`,
+            const response = await axios.put(
+                `http://localhost:400/post/editPost/${post._id}`,
                 {
-                    content,
-                    userId,
-                    role: user.role
-                },
-                { headers }
+                    content: content,
+                    userid: userId
+                }
             );
 
+            console.log("Edit Response:", response.data);
+
             setEditing(false);
-            onUpdate();
+
+            await onUpdate();
+
+            alert("Post updated successfully");
 
         } catch (error) {
+
+            console.log("Edit Error:", error.response?.data || error);
 
             alert(
                 error.response?.data?.message ||
@@ -110,11 +200,14 @@ function PostCard({ post, onUpdate, onDelete }) {
             );
 
         }
+
     };
 
-    // DELETE POST
 
+    // DELETE POST
     const deletePost = async () => {
+
+        if (!checkUser()) return;
 
         if (!window.confirm("Are you sure you want to delete this post?")) {
             return;
@@ -123,12 +216,10 @@ function PostCard({ post, onUpdate, onDelete }) {
         try {
 
             await axios.delete(
-                `http://localhost:8000/post/deletePost/${post._id}`,
+                `http://localhost:400/post/deletePost/${post._id}`,
                 {
-                    headers,
                     data: {
-                        userId,
-                        role: user.role
+                        userid: userId
                     }
                 }
             );
@@ -137,16 +228,19 @@ function PostCard({ post, onUpdate, onDelete }) {
 
         } catch (error) {
 
+            console.log("Delete Error:", error.response?.data || error);
+
             alert(
                 error.response?.data?.message ||
                 "Unable to delete post"
             );
 
         }
+
     };
 
-    // SHARE POST
 
+    // SHARE POST
     const sharePost = async () => {
 
         const url = `${window.location.origin}/posts/${post._id}`;
@@ -158,7 +252,7 @@ function PostCard({ post, onUpdate, onDelete }) {
                 await navigator.share({
                     title: "Campus Connect",
                     text: post.content || "Check out this campus post!",
-                    url
+                    url: url
                 });
 
             } else {
@@ -171,16 +265,28 @@ function PostCard({ post, onUpdate, onDelete }) {
 
         } catch (error) {
 
-            if (error.name !== "AbortError") {
-                alert("Unable to share post");
+            if (error.name === "AbortError") return;
+
+            console.log("Native Share Error:", error);
+
+            try {
+
+                await navigator.clipboard.writeText(url);
+
+                alert("Post link copied successfully!");
+
+            } catch (copyError) {
+
+                console.log("Copy Error:", copyError);
+
+                alert("Unable to share or copy post link.");
+
             }
 
         }
+
     };
 
-    const postImage = post.image
-        ? `http://localhost:8000${post.image}`
-        : "";
 
     return (
 
@@ -250,6 +356,7 @@ function PostCard({ post, onUpdate, onDelete }) {
 
             </div>
 
+
             {/* POST CONTENT */}
 
             {editing ? (
@@ -310,6 +417,12 @@ function PostCard({ post, onUpdate, onDelete }) {
                                     "_blank",
                                     "noopener,noreferrer"
                                 )}
+                                onError={() => {
+                                    console.log(
+                                        "Unable to load image:",
+                                        postImage
+                                    );
+                                }}
                             />
 
                         </div>
@@ -319,6 +432,7 @@ function PostCard({ post, onUpdate, onDelete }) {
                 </>
 
             )}
+
 
             {/* POST STATISTICS */}
 
@@ -335,6 +449,7 @@ function PostCard({ post, onUpdate, onDelete }) {
 
             </div>
 
+
             {/* POST ACTIONS */}
 
             <div className="post-actions">
@@ -342,13 +457,17 @@ function PostCard({ post, onUpdate, onDelete }) {
                 <button
                     onClick={likePost}
                     className={liked ? "liked" : ""}
+                    disabled={loadingLike}
                 >
                     <i className={liked
                         ? "fa-solid fa-heart"
                         : "fa-regular fa-heart"
                     }></i>
 
-                    {liked ? "Liked" : "Like"}
+                    {loadingLike
+                        ? "Please wait..."
+                        : liked ? "Liked" : "Like"
+                    }
                 </button>
 
                 <button
@@ -364,6 +483,7 @@ function PostCard({ post, onUpdate, onDelete }) {
                 </button>
 
             </div>
+
 
             {/* COMMENTS SECTION */}
 
@@ -394,6 +514,19 @@ function PostCard({ post, onUpdate, onDelete }) {
 
                                     <p>{item.text}</p>
 
+                                    {(item.user?._id?.toString() === userId ||
+                                        isAdmin) && (
+
+                                        <button
+                                            type="button"
+                                            onClick={() => deleteComment(item._id)}
+                                            title="Delete comment"
+                                        >
+                                            Delete
+                                        </button>
+
+                                    )}
+
                                 </div>
 
                             </div>
@@ -408,6 +541,7 @@ function PostCard({ post, onUpdate, onDelete }) {
 
                     )}
 
+
                     {/* COMMENT INPUT */}
 
                     <div className="comment-input">
@@ -416,6 +550,7 @@ function PostCard({ post, onUpdate, onDelete }) {
                             value={comment}
                             onChange={(e) => setComment(e.target.value)}
                             placeholder="Write a comment..."
+                            maxLength={1000}
                             onKeyDown={(e) => {
                                 if (e.key === "Enter") addComment();
                             }}
@@ -423,10 +558,10 @@ function PostCard({ post, onUpdate, onDelete }) {
 
                         <button
                             onClick={addComment}
-                            disabled={!comment.trim()}
+                            disabled={!comment.trim() || loadingComment}
                         >
                             <i className="fa-solid fa-paper-plane"></i>
-                            Send
+                            {loadingComment ? "Sending..." : "Send"}
                         </button>
 
                     </div>
@@ -436,7 +571,9 @@ function PostCard({ post, onUpdate, onDelete }) {
             )}
 
         </div>
+
     );
+
 }
 
 export default PostCard;

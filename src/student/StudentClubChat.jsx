@@ -4,7 +4,7 @@ import axios from "axios";
 import socket from "../socket/socket";
 import "./StudentClubChat.css";
 
-const API = "http://localhost:400";
+const API = "https://campushub-backend-5dea.onrender.com";
 
 function StudentClubChat() {
 

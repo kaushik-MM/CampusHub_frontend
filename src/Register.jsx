@@ -141,7 +141,7 @@ function Register() {
 
         try {
             const res = await axios.post(
-                "http://localhost:400/api/createUser",
+                "https://campushub-backend-5dea.onrender.com/api/createUser",
                 formData
             );
 
