@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 import CreatePost from "./CreatePost";
-import PostCard from "./Postcard";
+import PostCard from "./PostCard";
 
 function PostFeed() {
 
